@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌舒蔓管理后台 - 登录</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+
+    <div class="login-card">
+        <h1>萌舒蔓 · 管理后台</h1>
+        <p class="subtitle">登录以管理图集和网站内容</p>
+
+        <form id="login-form">
+            <label for="password">管理密码</label>
+            <input type="password" id="password" placeholder="请输入管理密码" required autocomplete="off">
+
+            <button type="submit">登 录</button>
+            <div class="error" id="login-error">密码错误</div>
+        </form>
+    </div>
+
+    <script>
+        // 管理密码（部署后可自行修改）
+        var ADMIN_PASSWORD = 'mengshuman2026';
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var pwd = document.getElementById('password').value;
+            var err = document.getElementById('login-error');
+            err.classList.remove('show');
+
+            if (pwd === ADMIN_PASSWORD) {
+                localStorage.setItem('mengshuman_admin', '1');
+                window.location.href = 'dashboard.html';
+            } else {
+                err.textContent = '密码错误，请重试';
+                err.classList.add('show');
+                setTimeout(function() { err.classList.remove('show'); }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

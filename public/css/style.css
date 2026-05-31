@@ -1,0 +1,200 @@
+/* ============================================
+   萌舒蔓服饰 - 主样式表
+   提取自萌舒曼官网.html，保留全部原有设计风格
+   ============================================ */
+
+/* ---- 基础 ---- */
+html { scroll-behavior: smooth; }
+
+/* ---- Hero 背景 ---- */
+.hero-pattern {
+    background: linear-gradient(135deg, rgba(20,20,30,0.92) 0%, rgba(30,25,20,0.88) 50%, rgba(20,20,30,0.94) 100%);
+}
+
+/* ---- 金色渐变 ---- */
+.gold-gradient {
+    background: linear-gradient(135deg, #c9a96e, #e0c78a, #a8864a);
+}
+.gold-text-gradient {
+    background: linear-gradient(135deg, #d4a85c, #e8cf94, #c9a96e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ---- 卡片悬停 ---- */
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: #c9a96e40;
+}
+
+/* ---- 左侧金线 ---- */
+.line-gold-left {
+    border-left: 3px solid #c9a96e;
+    padding-left: 1.25rem;
+}
+
+/* ---- 主按钮 ---- */
+.btn-primary {
+    background: linear-gradient(135deg, #c9a96e, #a8864a);
+    color: #fff;
+    padding: 0.85rem 2.5rem;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #dcc090, #c9a96e);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(201,169,110,0.3);
+}
+
+/* ---- 描边按钮 ---- */
+.btn-outline {
+    border: 1.5px solid #c9a96e;
+    color: #c9a96e;
+    padding: 0.85rem 2.5rem;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+}
+.btn-outline:hover {
+    background: #c9a96e10;
+    border-color: #dcc090;
+    color: #dcc090;
+}
+
+/* ---- Section 标题 ---- */
+.section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+.section-subtitle {
+    color: #c9a96e;
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 3.5rem;
+    text-transform: uppercase;
+}
+.section-line {
+    width: 60px;
+    height: 2px;
+    background: #c9a96e;
+    margin: 1rem auto 0;
+}
+
+/* ---- 图集网格 ---- */
+.gallery-item {
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+.gallery-item img {
+    transition: transform 0.5s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+}
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+.gallery-item:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* ---- 灯箱 ---- */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 2px;
+}
+.lightbox-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10000;
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.3s;
+    border: none;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10000;
+    width: 56px; height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    transition: background 0.3s;
+    border: none;
+}
+.lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-counter {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #888;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+}
+
+/* ---- 加载骨架屏 ---- */
+.skeleton {
+    background: linear-gradient(90deg, #1c1c2a 25%, #2a2a3a 50%, #1c1c2a 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 640px) {
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+    .lightbox-close { top: 10px; right: 15px; }
+    .section-title { font-size: 1.75rem; }
+}

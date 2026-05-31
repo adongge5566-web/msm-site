@@ -1,0 +1,366 @@
+/* ============================================
+   萌舒蔓管理后台 - 样式
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+    background: #14141e;
+    color: #e2e2e2;
+    min-height: 100vh;
+}
+
+/* 登录页 */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0c0c14 0%, #14141e 50%, #1c1c2a 100%);
+}
+.login-card {
+    background: #1c1c2a;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+.login-card h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, #d4a85c, #e8cf94, #c9a96e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+.login-card .subtitle {
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 32px;
+}
+.login-card label {
+    display: block;
+    text-align: left;
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+.login-card input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #14141e;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.login-card input:focus {
+    border-color: #c9a96e;
+}
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #c9a96e, #a8864a);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+}
+.login-card button:hover {
+    background: linear-gradient(135deg, #dcc090, #c9a96e);
+    box-shadow: 0 4px 16px rgba(201,169,110,0.3);
+}
+.login-card .error {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 12px;
+    display: none;
+}
+.login-card .error.show { display: block; }
+
+/* 管理面板 */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 侧边栏 */
+.sidebar {
+    width: 220px;
+    background: #0c0c14;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+.sidebar .brand {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 8px;
+}
+.sidebar .brand h2 {
+    font-family: 'Noto Serif SC', serif;
+    background: linear-gradient(135deg, #d4a85c, #e8cf94, #c9a96e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.1rem;
+}
+.sidebar .brand p {
+    color: #555;
+    font-size: 0.75rem;
+}
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+}
+.sidebar nav a:hover {
+    color: #c9a96e;
+    background: rgba(201,169,110,0.05);
+}
+.sidebar nav a.active {
+    color: #c9a96e;
+    background: rgba(201,169,110,0.08);
+    border-left-color: #c9a96e;
+}
+.sidebar nav a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+    max-height: 100vh;
+}
+.main-content h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+/* 面板标签 */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* 上传区域 */
+.upload-zone {
+    border: 2px dashed rgba(201,169,110,0.3);
+    border-radius: 8px;
+    padding: 48px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 24px;
+}
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: #c9a96e;
+    background: rgba(201,169,110,0.05);
+}
+.upload-zone svg {
+    width: 48px;
+    height: 48px;
+    color: #c9a96e;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+.upload-zone p {
+    color: #888;
+    font-size: 0.95rem;
+}
+.upload-zone .hint {
+    color: #555;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+.upload-zone input[type="file"] {
+    display: none;
+}
+
+/* 图片网格 */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+.image-card {
+    position: relative;
+    background: #0c0c14;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+.image-card:hover {
+    border-color: rgba(201,169,110,0.3);
+}
+.image-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+}
+.image-card .image-info {
+    padding: 8px 10px;
+}
+.image-card .image-title {
+    color: #aaa;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.image-card .delete-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(239,68,68,0.85);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.image-card:hover .delete-btn {
+    opacity: 1;
+}
+
+/* 产品表单 */
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    background: #0c0c14;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: #c9a96e;
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* 按钮 */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    letter-spacing: 0.03em;
+}
+.btn-primary {
+    background: linear-gradient(135deg, #c9a96e, #a8864a);
+    color: #fff;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #dcc090, #c9a96e);
+}
+.btn-danger {
+    background: rgba(239,68,68,0.15);
+    color: #ef4444;
+}
+.btn-danger:hover {
+    background: rgba(239,68,68,0.25);
+}
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+/* 提示消息 */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.9rem;
+    z-index: 9999;
+    animation: slideUp 0.3s ease;
+}
+.toast.success { background: #16a34a; }
+.toast.error { background: #dc2626; }
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 加载中 */
+.loading {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+}
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
+    border-top-color: #c9a96e;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .admin-layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 12px; }
+    .sidebar .brand { display: none; }
+    .sidebar nav { display: flex; }
+    .sidebar nav a { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .sidebar nav a.active { border-bottom-color: #c9a96e; }
+    .main-content { padding: 20px; max-height: none; }
+    .image-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}

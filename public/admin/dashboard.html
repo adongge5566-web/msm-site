@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌舒蔓管理后台</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="brand"><h2>萌舒蔓</h2><p>管理后台</p></div>
+        <nav>
+            <a href="#panel-gallery" class="active" data-panel="gallery">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> 图集管理
+            </a>
+            <a href="#panel-products" data-panel="products">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg> 产品管理
+            </a>
+            <a href="#panel-contact" data-panel="contact">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> 联系方式
+            </a>
+            <a href="#panel-page" data-panel="page">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zm12 0a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg> 页面设置
+            </a>
+            <a href="#panel-cooperation" data-panel="cooperation">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg> 合作模式
+            </a>
+            <a href="#" id="btn-logout" style="margin-top:auto;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg> 退出
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <div id="panel-gallery" class="panel active">
+            <h2>产品图集管理</h2>
+            <div class="upload-zone" id="upload-zone">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                <p>点击或拖拽图片上传</p>
+                <p class="hint">JPG/PNG/WebP，单张≤2MB</p>
+                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
+            <div id="upload-progress" style="display:none;text-align:center;padding:16px;color:#c9a96e;"></div>
+            <div id="gallery-admin-grid" class="image-grid"><div class="loading">加载中</div></div>
+        </div>
+        <div id="panel-products" class="panel">
+            <h2>产品管理</h2>
+            <p style="color:#666;margin-bottom:24px;">修改后实时同步到公开网站</p>
+            <div id="products-admin-list"><div class="loading">加载中</div></div>
+        </div>
+        <div id="panel-contact" class="panel">
+            <h2>联系方式管理</h2>
+            <p style="color:#666;margin-bottom:24px;">修改后实时同步到公开网站</p>
+            <div id="contact-admin-form"><div class="loading">加载中</div></div>
+        </div>
+        <div id="panel-page" class="panel">
+            <h2>页面设置</h2>
+            <p style="color:#666;margin-bottom:24px;">上传工厂实景图和微信二维码</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+                <div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:20px;">
+                    <h3 style="color:#fff;margin-bottom:16px;">工厂实景图</h3>
+                    <div id="about-preview" style="width:100%;aspect-ratio:4/3;background:#0c0c14;border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden;"></div>
+                    <input type="file" id="about-file" accept="image/*" style="display:none;">
+                    <button class="btn btn-primary btn-sm" onclick="document.getElementById('about-file').click()">上传工厂图</button>
+                </div>
+                <div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:20px;">
+                    <h3 style="color:#fff;margin-bottom:16px;">微信二维码</h3>
+                    <div id="qr-preview" style="width:200px;height:200px;background:#0c0c14;border-radius:4px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;overflow:hidden;"></div>
+                    <input type="file" id="qr-file" accept="image/*" style="display:none;">
+                    <button class="btn btn-primary btn-sm" onclick="document.getElementById('qr-file').click()">上传二维码</button>
+                </div>
+            </div>
+        </div>
+        <div id="panel-cooperation" class="panel">
+            <h2>合作模式</h2>
+            <p style="color:#666;margin-bottom:24px;">编辑3个合作模式卡片的标题、描述和要点（用 | 分隔多条）</p>
+            <div id="coop-admin-form"><div class="loading">加载中</div></div>
+        </div>
+    </main>
+</div>
+<div id="toast" class="toast" style="display:none;"></div>
+
+<script>
+// === REST API ===
+var URL = 'https://lwznqwfpomjdpdbrsxdc.supabase.co', KEY = 'sb_publishable_4wGwmPd-wx7VcrPf456ovg_S1yx_MXR';
+function api(path, opts) {
+    opts = opts || {};
+    var h = {'apikey':KEY,'Authorization':'Bearer '+KEY};
+    if (opts.body) h['Content-Type'] = 'application/json';
+    else h['Prefer'] = 'return=representation';
+    return fetch(URL + '/rest/v1/' + path, {method:opts.method||'GET',headers:h,body:opts.body||undefined})
+        .then(function(r){ if(!r.ok) return r.text().then(function(t){throw new Error(t)}); if(r.status===204) return null; var ct=r.headers.get('content-type')||''; return ct.indexOf('json')!==-1?r.json():r.text(); });
+}
+
+// === 登录检查 ===
+if (!localStorage.getItem('mengshuman_admin')) { window.location.href = 'index.html'; }
+
+// === 侧边栏 ===
+document.querySelectorAll('.sidebar nav a[data-panel]').forEach(function(a){
+    a.addEventListener('click',function(e){
+        e.preventDefault();
+        document.querySelectorAll('.sidebar nav a[data-panel]').forEach(function(l){l.classList.remove('active')});
+        this.classList.add('active');
+        document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+        document.getElementById('panel-'+this.getAttribute('data-panel')).classList.add('active');
+    });
+});
+document.getElementById('btn-logout').addEventListener('click',function(e){e.preventDefault();localStorage.removeItem('mengshuman_admin');location.href='index.html'});
+
+// === 图集 ===
+function loadGallery() {
+    var g = document.getElementById('gallery-admin-grid');
+    g.innerHTML = '<div class="loading">加载中</div>';
+    api('gallery_images?order=sort_order.desc&limit=20').then(function(data){
+        if(!data||data.length===0){g.innerHTML='<p style="color:#666;text-align:center;padding:48px;">暂无图片，请上传</p>';return;}
+        g.innerHTML = data.map(function(img){
+            return '<div class="image-card"><button class="delete-btn" onclick="delImg(\''+img.id+'\')">×</button><img src="'+(img.image_data||img.storage_url||'')+'" alt="'+(img.title||'')+'"><div class="image-info"><span>'+img.title+'</span></div></div>';
+        }).join('');
+    }).catch(function(e){g.innerHTML='<div class="loading" style="color:#ef4444;">加载失败：'+e.message+'</div>'});
+}
+function delImg(id) {
+    if(!confirm('确定删除？'))return;
+    api('gallery_images?id=eq.'+encodeURIComponent(id),{method:'DELETE'}).then(function(){toast('已删除','success');loadGallery()}).catch(function(e){toast('删除失败：'+e.message,'error')});
+}
+function initUpload() {
+    var z=document.getElementById('upload-zone'), inp=document.getElementById('file-input');
+    z.addEventListener('click',function(){inp.click()});
+    z.addEventListener('dragover',function(e){e.preventDefault();z.classList.add('dragover')});
+    z.addEventListener('dragleave',function(){z.classList.remove('dragover')});
+    z.addEventListener('drop',function(e){e.preventDefault();z.classList.remove('dragover');handleFiles(e.dataTransfer.files)});
+    inp.addEventListener('change',function(){handleFiles(inp.files);inp.value=''});
+}
+// 图片压缩（Canvas方式）
+function compressImage(file, callback) {
+    var img = new Image();
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        img.onload = function() {
+            var maxW = 800, maxH = 800;
+            var w = img.width, h = img.height;
+            if (w > maxW || h > maxH) {
+                var ratio = Math.min(maxW / w, maxH / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+            }
+            var canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function handleFiles(files) {
+    if(!files.length)return;
+    var p=document.getElementById('upload-progress'); p.style.display='block';
+    var done=0;
+    function next(i){
+        if(i>=files.length){p.style.display='none';toast('上传完成！('+done+'张)','success');loadGallery();return;}
+        var f=files[i];
+        p.textContent='压缩处理 '+(i+1)+'/'+files.length+'...';
+        compressImage(f, function(compressedData) {
+            var kb = (compressedData.length / 1024).toFixed(0);
+            p.textContent='上传中 '+(i+1)+'/'+files.length+' ('+kb+'KB)';
+            api('gallery_images',{method:'POST',body:JSON.stringify({image_data:compressedData,title:f.name.replace(/\.[^.]+$/,''),sort_order:Math.floor(Date.now()/1000),is_visible:true})})
+                .then(function(){done++;next(i+1)})
+                .catch(function(e){toast(f.name+' 失败：'+e.message,'error');next(i+1)});
+        });
+    }
+    next(0);
+}
+
+// === 产品 ===
+function loadProducts() {
+    var c=document.getElementById('products-admin-list');
+    api('products?order=sort_order.desc').then(function(data){
+        if(!data||data.length===0){c.innerHTML='<p style="color:#666;text-align:center;padding:48px;">暂无产品</p>';return;}
+        c.innerHTML=data.map(function(p){
+            return '<div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:20px;margin-bottom:12px;">'+
+            '<div class="form-group"><label>产品名称</label><input value="'+esc(p.name)+'" data-id="'+p.id+'" data-f="name"></div>'+
+            '<div class="form-group"><label>描述</label><textarea data-id="'+p.id+'" data-f="desc">'+esc(p.description)+'</textarea></div>'+
+            '<button class="btn btn-primary btn-sm" onclick="saveProd(\''+p.id+'\')">保存</button>'+
+            '<label style="margin-left:8px;color:#888;font-size:0.85rem;"><input type="checkbox" '+(p.is_visible?'checked':'')+' onchange="toggleVis(\'products\',\''+p.id+'\',this.checked)">显示</label></div>';
+        }).join('');
+    }).catch(function(e){c.innerHTML='<p style="color:#ef4444;">加载失败：'+e.message+'</p>'});
+}
+function saveProd(id) {
+    var n=document.querySelector('[data-id="'+id+'"][data-f="name"]').value;
+    var d=document.querySelector('[data-id="'+id+'"][data-f="desc"]').value;
+    api('products?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({name:n,description:d})}).then(function(){toast('已保存','success')}).catch(function(e){toast('保存失败：'+e.message,'error')});
+}
+function toggleVis(table,id,v){api(table+'?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({is_visible:v})});}
+
+// === 联系方式 ===
+function loadContact() {
+    var c=document.getElementById('contact-admin-form');
+    api('contact_info?order=field_key').then(function(data){
+        var lb={phone:'联系电话',wechat:'微信号',address:'工厂地址',address_detail:'详细地址',work_hours:'工作时间',contact_person:'联系人',backup_phone:'备用电话'};
+        c.innerHTML=data.map(function(r){return '<div class="form-group"><label>'+(lb[r.field_key]||r.field_key)+'</label><input value="'+esc(r.field_value)+'" data-f="'+r.field_key+'"></div>'}).join('')+'<button class="btn btn-primary" onclick="saveContact()">保存全部</button>';
+    }).catch(function(e){c.innerHTML='<p style="color:#ef4444;">加载失败：'+e.message+'</p>'});
+}
+function saveContact() {
+    var inps=document.querySelectorAll('#contact-admin-form input'),ok=0,fail=0,total=inps.length;
+    inps.forEach(function(inp){
+        api('contact_info?field_key=eq.'+encodeURIComponent(inp.getAttribute('data-f')),{method:'PATCH',body:JSON.stringify({field_value:inp.value})}).then(function(){ok++;if(ok+fail===total)toast('完成：'+ok+'成功'+(fail?','+fail+'失败':''))}).catch(function(e){fail++;if(ok+fail===total)toast('完成：'+ok+'成功'+(fail?','+fail+'失败':''),fail?'error':'success')});
+    });
+}
+
+// === 页面设置 ===
+function loadPageSettings(){
+    api('contact_info?field_key=in.(about_image,qr_code)').then(function(data){
+        var info={};
+        if(data)data.forEach(function(r){info[r.field_key]=r.field_value});
+        var ap=document.getElementById('about-preview');
+        var qp=document.getElementById('qr-preview');
+        if(info.about_image){ap.innerHTML='<img src="'+info.about_image+'" style="width:100%;height:100%;object-fit:cover;">'}
+        else{ap.innerHTML='<span style="color:#666;">未上传</span>'}
+        if(info.qr_code){qp.innerHTML='<img src="'+info.qr_code+'" style="width:100%;height:100%;object-fit:contain;">'}
+        else{qp.innerHTML='<span style="color:#666;">未上传</span>'}
+    });
+    // 上传按钮
+    document.getElementById('about-file').addEventListener('change',function(){
+        uploadPageImage('about_image','about-preview',this.files[0]);
+        this.value='';
+    });
+    document.getElementById('qr-file').addEventListener('change',function(){
+        uploadPageImage('qr_code','qr-preview',this.files[0]);
+        this.value='';
+    });
+}
+function uploadPageImage(key,previewId,file){
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+        document.getElementById(previewId).innerHTML='<img src="'+reader.result+'" style="width:100%;height:100%;object-fit:'+(key==='qr_code'?'contain':'cover')+';">';
+        api('contact_info?field_key=eq.'+encodeURIComponent(key),{method:'PATCH',body:JSON.stringify({field_value:reader.result})})
+            .then(function(){toast('已保存','success')})
+            .catch(function(e){toast('保存失败：'+e.message,'error')});
+    };
+    reader.readAsDataURL(file);
+}
+
+// === 合作模式 ===
+function loadCooperation(){
+    var c=document.getElementById('coop-admin-form');
+    api('site_content?section=eq.cooperation&order=field_key').then(function(data){
+        if(!data||!data.length){c.innerHTML='<p style="color:#666;">暂无数据</p>';return;}
+        var items={};
+        data.forEach(function(r){items[r.field_key]=r.field_value});
+        // 渲染3条目的表单
+        var html='';
+        for(var i=1;i<=3;i++){
+            var title=items['item'+i+'_title']||'';
+            var desc=items['item'+i+'_desc']||'';
+            var list=items['item'+i+'_list']||'';
+            html+='<div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:20px;margin-bottom:16px;">'+
+                '<h3 style="color:#c9a96e;margin-bottom:12px;">合作模式 ' + i + '</h3>'+
+                '<div class="form-group"><label>标题</label><input value="'+esc(title)+'" data-cf="item'+i+'_title"></div>'+
+                '<div class="form-group"><label>描述</label><input value="'+esc(desc)+'" data-cf="item'+i+'_desc"></div>'+
+                '<div class="form-group"><label>要点（用 | 分隔多条）</label><textarea data-cf="item'+i+'_list">'+esc(list)+'</textarea></div>'+
+                '</div>';
+        }
+        c.innerHTML=html+'<button class="btn btn-primary" onclick="saveCooperation()">保存全部</button>';
+    }).catch(function(e){c.innerHTML='<p style="color:#ef4444;">加载失败：'+e.message+'</p>'});
+}
+function saveCooperation(){
+    var fields=document.querySelectorAll('[data-cf]');
+    var ok=0,fail=0,total=fields.length;
+    fields.forEach(function(f){
+        var key=f.getAttribute('data-cf');
+        api('site_content?section=eq.cooperation&field_key=eq.'+encodeURIComponent(key),{method:'PATCH',body:JSON.stringify({field_value:f.value})})
+            .then(function(){ok++;if(ok+fail===total)toast('保存完成：'+ok+'成功'+(fail?','+fail+'失败':''))})
+            .catch(function(e){fail++;if(ok+fail===total)toast('完成：'+ok+'成功'+(fail?','+fail+'失败':''),fail?'error':'success')});
+    });
+}
+
+// === 工具 ===
+function toast(m,t){var el=document.getElementById('toast');el.textContent=m;el.className='toast '+(t||'success');el.style.display='block';clearTimeout(el._t);el._t=setTimeout(function(){el.style.display='none'},3000)}
+function esc(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// === 启动 ===
+initUpload();loadGallery();loadProducts();loadContact();loadPageSettings();loadCooperation();
+</script>
+</body>
+</html>
