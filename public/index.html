@@ -410,6 +410,18 @@ function esc(s) { if (!s) return ''; var d = document.createElement('div'); d.te
 // ====== Init ======
 document.getElementById('year').textContent = new Date().getFullYear();
 loadData();
+
+// 页面访问统计
+(function(){
+    var viewed = sessionStorage.getItem('msm_viewed');
+    if (!viewed) {
+        sessionStorage.setItem('msm_viewed', '1');
+        api('site_content?field_key=eq.page_views').then(function(d){
+            var count = parseInt(d[0].field_value) || 0;
+            api('site_content?field_key=eq.page_views', {method:'PATCH', body:JSON.stringify({field_value: String(count+1)})});
+        }).catch(function(){});
+    }
+})();
 </script>
 </body>
 </html>

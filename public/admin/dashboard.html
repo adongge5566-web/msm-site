@@ -28,6 +28,9 @@
             <a href="#panel-cooperation" data-panel="cooperation">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg> 合作模式
             </a>
+            <a href="#panel-stats" data-panel="stats">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg> 访问统计
+            </a>
             <a href="#" id="btn-logout" style="margin-top:auto;">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg> 退出
             </a>
@@ -77,6 +80,20 @@
             <h2>合作模式</h2>
             <p style="color:#666;margin-bottom:24px;">编辑3个合作模式卡片的标题、描述和要点（用 | 分隔多条）</p>
             <div id="coop-admin-form"><div class="loading">加载中</div></div>
+        </div>
+        <div id="panel-stats" class="panel">
+            <h2>访问统计</h2>
+            <p style="color:#666;margin-bottom:24px;">网站访问数据（同一人24小时内只计一次）</p>
+            <div id="stats-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+                <div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:28px;text-align:center;">
+                    <p style="color:#888;font-size:0.9rem;margin-bottom:8px;">📊 总访问量</p>
+                    <p id="stat-views" style="font-size:3rem;font-weight:700;color:#c9a96e;">-</p>
+                </div>
+                <div style="background:#1c1c2a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:28px;text-align:center;">
+                    <p style="color:#888;font-size:0.9rem;margin-bottom:8px;">🖼️ 产品图片</p>
+                    <p id="stat-images" style="font-size:3rem;font-weight:700;color:#c9a96e;">-</p>
+                </div>
+            </div>
         </div>
     </main>
 </div>
@@ -284,7 +301,17 @@ function toast(m,t){var el=document.getElementById('toast');el.textContent=m;el.
 function esc(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 // === 启动 ===
-initUpload();loadGallery();loadProducts();loadContact();loadPageSettings();loadCooperation();
+// === 统计 ===
+function loadStats(){
+    api('site_content?field_key=eq.page_views').then(function(d){
+        document.getElementById('stat-views').textContent = (d&&d[0]?d[0].field_value:'0');
+    });
+    api('gallery_images?select=count').then(function(d){
+        document.getElementById('stat-images').textContent = (d&&d[0]?d[0].count:'0');
+    });
+}
+
+initUpload();loadGallery();loadProducts();loadContact();loadPageSettings();loadCooperation();loadStats();
 </script>
 </body>
 </html>
