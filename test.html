@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>API测试</title></head><body>
+<h2>Supabase 连接测试</h2>
+<div id="result">测试中...</div>
+<script>
+var URL = 'https://lwznqwfpomjdpdbrsxdc.supabase.co';
+var KEY = 'sb_publishable_4wGwmPd-wx7VcrPf456ovg_S1yx_MXR';
+
+fetch(URL + '/rest/v1/products?limit=2', {
+    headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY }
+})
+.then(r => r.json())
+.then(data => {
+    document.getElementById('result').innerHTML = '<b style="color:green">✅ API OK!</b><br>产品数: ' + data.length + '<br><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+})
+.catch(err => {
+    document.getElementById('result').innerHTML = '<b style="color:red">❌ 失败:</b> ' + err.message;
+});
+</script>
+</body></html>

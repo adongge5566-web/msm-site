@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>上传测试</title>
+<style>body{font-family:sans-serif;max-width:600px;margin:40px auto;padding:20px;background:#14141e;color:#eee;}
+input,button{padding:12px;margin:8px 0;font-size:16px;}
+#r{margin-top:20px;padding:16px;background:#1c1c2a;border-radius:8px;white-space:pre-wrap;word-break:break-all;}</style>
+</head><body>
+<h2>图片上传测试</h2>
+<p>选一张图片 → 点上传 → 查看结果</p>
+<input type="file" id="f" accept="image/*"><br>
+<button onclick="upload()">上传到数据库</button>
+<div id="r">等待操作...</div>
+<script>
+var URL='https://lwznqwfpomjdpdbrsxdc.supabase.co', KEY='sb_publishable_4wGwmPd-wx7VcrPf456ovg_S1yx_MXR';
+function log(msg){document.getElementById('r').textContent+=msg+'\n';}
+function upload(){
+    var f=document.getElementById('f').files[0];
+    if(!f){log('请先选文件');return;}
+    log('读取: '+f.name+' ('+(f.size/1024).toFixed(1)+'KB)');
+    var reader=new FileReader();
+    reader.onload=function(){
+        var base64 = reader.result;
+        var size = (base64.length / 1024).toFixed(1);
+        log('转换完成，大小: '+size+'KB，正在写入...');
+        var payload = JSON.stringify({image_data:base64,title:f.name.replace(/\.[^.]+$/,''),sort_order:Math.floor(Date.now()/1000),is_visible:true});
+        log('请求体大小: '+(payload.length/1024).toFixed(1)+'KB');
+        fetch(URL+'/rest/v1/gallery_images',{
+            method:'POST',
+            headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=representation'},
+            body:payload
+        }).then(function(r){
+            log('响应状态: '+r.status+' '+r.statusText);
+            if(!r.ok) return r.text().then(function(t){throw new Error('HTTP '+r.status+': '+t.substring(0,200))});
+            return r.json();
+        }).then(function(d){
+            log('✅ 上传成功! ID: '+d[0].id);
+            log('现在刷新 https://mengshuman.surge.sh');
+        }).catch(function(e){
+            log('❌ 失败: '+e.message);
+        });
+    };
+    reader.onerror=function(){log('❌ 文件读取失败');};
+    reader.readAsDataURL(f);
+}
+</script>
+</body></html>

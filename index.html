@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="萌舒蔓服饰 — 武汉女装双面羊绒大衣生产厂家">
+    <title>萌舒蔓服饰 | 武汉女装双面羊绒大衣生产厂家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#c9a96e', 'gold-light': '#dcc090', 'gold-dark': '#a8864a',
+                        dark: '#14141e', 'dark-card': '#1c1c2a', 'dark-light': '#2a2a3a',
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif SC"', '"Source Han Serif SC"', 'serif'],
+                        'sans': ['"Noto Sans SC"', '"Source Han Sans SC"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+html { scroll-behavior: smooth; }
+.hero-pattern { background: linear-gradient(135deg, rgba(20,20,30,0.92) 0%, rgba(30,25,20,0.88) 50%, rgba(20,20,30,0.94) 100%); }
+.gold-text-gradient { background: linear-gradient(135deg, #d4a85c, #e8cf94, #c9a96e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-color: #c9a96e40; }
+.btn-primary { background: linear-gradient(135deg, #c9a96e, #a8864a); color: #fff; padding: 0.85rem 2.5rem; border-radius: 2px; font-weight: 500; letter-spacing: 0.05em; transition: all 0.3s ease; display: inline-block; text-align: center; }
+.btn-primary:hover { background: linear-gradient(135deg, #dcc090, #c9a96e); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(201,169,110,0.3); }
+.btn-outline { border: 1.5px solid #c9a96e; color: #c9a96e; padding: 0.85rem 2.5rem; border-radius: 2px; font-weight: 500; letter-spacing: 0.05em; transition: all 0.3s ease; display: inline-block; text-align: center; }
+.btn-outline:hover { background: #c9a96e10; border-color: #dcc090; color: #dcc090; }
+.section-title { font-family: 'Noto Serif SC', serif; font-size: 2.25rem; font-weight: 700; color: #fff; text-align: center; margin-bottom: 0.75rem; }
+.section-subtitle { color: #c9a96e; text-align: center; font-size: 0.95rem; letter-spacing: 0.15em; margin-bottom: 3.5rem; text-transform: uppercase; }
+.section-line { width: 60px; height: 2px; background: #c9a96e; margin: 1rem auto 0; }
+.gallery-item { cursor: pointer; overflow: hidden; border-radius: 2px; transition: all 0.3s ease; }
+.gallery-item img { transition: transform 0.5s ease; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+.lightbox { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 2px; }
+.lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2rem; cursor: pointer; z-index: 10000; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.1); transition: background 0.3s; border: none; }
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+.lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 2rem; cursor: pointer; z-index: 10000; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.08); transition: background 0.3s; border: none; }
+.lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+.lightbox-prev { left: 20px; } .lightbox-next { right: 20px; }
+.lightbox-counter { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: #888; font-size: 0.9rem; letter-spacing: 0.1em; }
+.skeleton { background: linear-gradient(90deg, #1c1c2a 25%, #2a2a3a 50%, #1c1c2a 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (max-width: 640px) { .lightbox-prev { left: 8px; } .lightbox-next { right: 8px; } .lightbox-close { top: 10px; right: 15px; } .section-title { font-size: 1.75rem; } }
+</style>
+</head>
+<body class="bg-dark text-gray-200 font-sans antialiased">
+
+<!-- ====== 导航栏 ====== -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+            <span class="text-2xl font-serif font-bold gold-text-gradient tracking-wider">萌舒蔓</span>
+            <span class="hidden sm:inline text-xs text-gray-500 tracking-widest uppercase border-l border-gray-700 pl-3">服饰</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8 text-sm tracking-wider">
+            <a href="#home" class="text-gold hover:text-gold-light transition-colors">首页</a>
+            <a href="#about" class="text-gray-400 hover:text-gold transition-colors">关于我们</a>
+            <a href="#products" class="text-gray-400 hover:text-gold transition-colors">核心产品</a>
+            <a href="#gallery-section" class="text-gray-400 hover:text-gold transition-colors">产品图集</a>
+            <a href="#craftsmanship" class="text-gray-400 hover:text-gold transition-colors">工艺实力</a>
+            <a href="#cooperation" class="text-gray-400 hover:text-gold transition-colors">合作模式</a>
+            <a href="#contact" class="text-gray-400 hover:text-gold transition-colors">联系我们</a>
+        </div>
+        <button id="menu-btn" class="lg:hidden text-gray-400 hover:text-gold transition-colors" aria-label="菜单">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden bg-dark-card border-t border-white/5">
+        <div class="px-6 py-4 flex flex-col gap-4 text-sm tracking-wider">
+            <a href="#home" class="text-gold">首页</a>
+            <a href="#about" class="text-gray-400 hover:text-gold transition-colors">关于我们</a>
+            <a href="#products" class="text-gray-400 hover:text-gold transition-colors">核心产品</a>
+            <a href="#gallery-section" class="text-gray-400 hover:text-gold transition-colors">产品图集</a>
+            <a href="#craftsmanship" class="text-gray-400 hover:text-gold transition-colors">工艺实力</a>
+            <a href="#cooperation" class="text-gray-400 hover:text-gold transition-colors">合作模式</a>
+            <a href="#contact" class="text-gray-400 hover:text-gold transition-colors">联系我们</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ====== Hero ====== -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <p class="text-gold text-sm tracking-[0.3em] mb-6 uppercase">Wuhan · Women's Cashmere</p>
+        <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">萌<span class="gold-text-gradient">舒蔓</span>服饰</h1>
+        <p class="text-xl md:text-2xl text-gray-400 font-light mb-4 tracking-wide">女装双面羊绒大衣 · 源头工厂</p>
+        <p class="text-gray-500 mb-10 max-w-2xl mx-auto">集原创设计、自主品牌、OEM/ODM代工于一体的现代化服装生产企业</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#products" class="btn-primary">了解产品</a>
+            <a href="#contact" class="btn-outline">联系我们</a>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <svg class="w-6 h-6 text-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+</section>
+
+<!-- ====== 关于我们 ====== -->
+<section id="about" class="py-24 px-6 bg-dark">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">关于萌舒蔓</h2>
+        <p class="section-subtitle">About Mengshuman</p>
+        <div class="section-line"></div>
+        <div class="mt-12 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div id="about-image" class="w-full aspect-[4/3] bg-dark-card rounded-sm border border-white/5 flex items-center justify-center overflow-hidden">
+                    <div class="text-center text-gray-600">
+                        <svg class="w-16 h-16 mx-auto mb-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <p class="text-sm">工厂实景 / 版房</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 w-full h-full border border-gold/20 rounded-sm -z-10"></div>
+            </div>
+            <div>
+                <p class="text-lg text-gray-300 leading-relaxed mb-6">萌舒蔓服饰坐落于湖北省<strong class="text-white">武汉市</strong>，是一家专注<strong class="text-gold">女装双面羊绒大衣</strong>的现代化服装生产企业。</p>
+                <p class="text-gray-400 leading-relaxed mb-6">我们集<strong class="text-white">原创设计、自主品牌运营、OEM来料加工、ODM原创贴牌</strong>于一体，拥有独立的生产车间、版房和质检体系。</p>
+                <p class="text-gray-400 leading-relaxed">无论您是品牌方寻找长期代工伙伴，还是电商卖家需要快速翻单，萌舒蔓都能为您提供<strong class="text-white">稳定、专业的一站式服务</strong>。</p>
+                <div class="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-white/10">
+                    <div class="text-center"><p class="text-3xl font-serif font-bold gold-text-gradient">10+</p><p class="text-xs text-gray-500 mt-2 tracking-wider">深耕行业（年）</p></div>
+                    <div class="text-center"><p class="text-3xl font-serif font-bold gold-text-gradient">100000+</p><p class="text-xs text-gray-500 mt-2 tracking-wider">年产量（件）</p></div>
+                    <div class="text-center"><p class="text-3xl font-serif font-bold gold-text-gradient">1000+</p><p class="text-xs text-gray-500 mt-2 tracking-wider">合作客户</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 核心产品 ====== -->
+<section id="products" class="py-24 px-6 bg-dark-card">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">核心产品</h2>
+        <p class="section-subtitle">Core Products</p>
+        <div class="section-line"></div>
+        <div id="products-grid" class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+</section>
+
+<!-- ====== 产品图集 ====== -->
+<section id="gallery-section" class="py-24 px-6 bg-dark-card">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">产品图集</h2>
+        <p class="section-subtitle">Product Gallery</p>
+        <div class="section-line"></div>
+        <div id="gallery" class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </div>
+</section>
+
+<!-- ====== 灯箱 ====== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-prev" onclick="event.stopPropagation();prevImage()">❮</button>
+    <button class="lightbox-next" onclick="event.stopPropagation();nextImage()">❯</button>
+    <img src="" alt="产品大图" id="lightbox-img">
+    <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+</div>
+
+<!-- ====== 风格定位 ====== -->
+<section class="py-24 px-6 bg-dark">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">风格定位</h2>
+        <p class="section-subtitle">Style Positioning</p>
+        <div class="section-line"></div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card-hover bg-dark-card border border-white/5 p-8 rounded-sm transition-all duration-300 text-center"><div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center"><span class="text-2xl font-serif font-bold gold-text-gradient">01</span></div><h3 class="text-white text-lg font-serif font-semibold mb-3">简约高端</h3><p class="text-gray-500 text-sm">极简廓形、顶级面料，打造有质感的都市女装</p></div>
+            <div class="card-hover bg-dark-card border border-white/5 p-8 rounded-sm transition-all duration-300 text-center"><div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center"><span class="text-2xl font-serif font-bold gold-text-gradient">02</span></div><h3 class="text-white text-lg font-serif font-semibold mb-3">快时尚</h3><p class="text-gray-500 text-sm">紧跟流行趋势，快速反应、小批量多款式</p></div>
+            <div class="card-hover bg-dark-card border border-white/5 p-8 rounded-sm transition-all duration-300 text-center"><div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center"><span class="text-2xl font-serif font-bold gold-text-gradient">03</span></div><h3 class="text-white text-lg font-serif font-semibold mb-3">国潮新中式</h3><p class="text-gray-500 text-sm">东方美学融合现代剪裁，盘扣、立领等传统元素</p></div>
+            <div class="card-hover bg-dark-card border border-white/5 p-8 rounded-sm transition-all duration-300 text-center"><div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center"><span class="text-2xl font-serif font-bold gold-text-gradient">04</span></div><h3 class="text-white text-lg font-serif font-semibold mb-3">基本款</h3><p class="text-gray-500 text-sm">百搭通勤，注重舒适与实穿，常年走量款</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 工艺实力 ====== -->
+<section id="craftsmanship" class="py-24 px-6 bg-dark-card">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">工艺实力</h2>
+        <p class="section-subtitle">Craftsmanship</p>
+        <div class="section-line"></div>
+        <div class="mt-12 grid md:grid-cols-3 gap-8">
+            <div class="text-center"><div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center"><svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div><h3 class="text-white text-xl font-serif font-semibold mb-3">双面呢工艺</h3><p class="text-gray-500">纯手工双面缝制，针脚均匀精密，正反两面均可穿着</p></div>
+            <div class="text-center"><div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center"><svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></div><h3 class="text-white text-xl font-serif font-semibold mb-3">自有版房</h3><p class="text-gray-500">资深版师团队，根据设计稿快速出纸样、打样衣，缩短开发周期</p></div>
+            <div class="text-center"><div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center"><svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><h3 class="text-white text-xl font-serif font-semibold mb-3">全流程品控</h3><p class="text-gray-500">从面料入库到成品出库，每道工序均有质检节点</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 合作模式 ====== -->
+<section id="cooperation" class="py-24 px-6 bg-dark">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">合作模式</h2>
+        <p class="section-subtitle">Cooperation Model</p>
+        <div class="section-line"></div>
+        <div id="cooperation-grid" class="mt-12 grid md:grid-cols-3 gap-8"></div>
+    </div>
+</section>
+
+<!-- ====== 服务客户 ====== -->
+<section class="py-24 px-6 bg-dark-card">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="section-title">服务客户</h2>
+        <p class="section-subtitle">Our Clients</p>
+        <div class="section-line"></div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-1">
+            <div class="p-8 text-center"><p class="text-6xl font-serif font-bold text-white/[0.03] mb-4">B</p><h3 class="text-white text-lg font-serif font-semibold mb-2">国内品牌方</h3><p class="text-gray-500 text-sm">长期代工合作<br>稳定品质输出</p></div>
+            <div class="p-8 text-center"><p class="text-6xl font-serif font-bold text-white/[0.03] mb-4">G</p><h3 class="text-white text-lg font-serif font-semibold mb-2">外贸出口</h3><p class="text-gray-500 text-sm">熟悉外贸订单流程<br>符合出口品质标准</p></div>
+            <div class="p-8 text-center"><p class="text-6xl font-serif font-bold text-white/[0.03] mb-4">E</p><h3 class="text-white text-lg font-serif font-semibold mb-2">电商卖家</h3><p class="text-gray-500 text-sm">支持小批量、快翻单<br>灵活应对平台需求</p></div>
+            <div class="p-8 text-center"><p class="text-6xl font-serif font-bold text-white/[0.03] mb-4">W</p><h3 class="text-white text-lg font-serif font-semibold mb-2">实体批发商</h3><p class="text-gray-500 text-sm">现货供应<br>档口直发</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 联系我们 ====== -->
+<section id="contact" class="py-24 px-6 bg-dark relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+    <div class="max-w-5xl mx-auto relative z-10">
+        <h2 class="section-title">联系我们</h2>
+        <p class="section-subtitle">Contact Us</p>
+        <div class="section-line"></div>
+        <div class="mt-12 grid lg:grid-cols-2 gap-12">
+            <div id="contact-dynamic"></div>
+            <div class="bg-dark-card border border-white/5 rounded-sm p-8 text-center flex flex-col items-center justify-center">
+                <p class="text-gold text-sm tracking-widest mb-4">微信扫码咨询</p>
+                <div id="qr-code-img" class="w-48 h-48 bg-dark rounded-sm border border-white/5 flex items-center justify-center mb-4 overflow-hidden">
+                    <div class="text-center text-gray-600">
+                        <svg class="w-12 h-12 mx-auto mb-2 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2.48a2.5 2.5 0 00-4.52 0H4m0 0a2.5 2.5 0 00-2.5 2.5"/></svg>
+                        <p class="text-xs">请添加微信<br><span class="text-gold text-sm mt-1 block">15342756613</span></p>
+                    </div>
+                </div>
+                <p class="text-white font-serif" id="contact-person">王女士</p>
+                <p class="text-gray-600 text-sm mt-1" id="contact-phone">153 4275 6613</p>
+                <a id="tel-btn" href="tel:18627875053" class="btn-primary mt-6 w-full">致电咨询: 186 2787 5053</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 页脚 ====== -->
+<footer class="py-10 px-6 bg-[#0c0c14] border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div><span class="text-lg font-serif gold-text-gradient tracking-wider">萌舒蔓</span><span class="text-gray-600 text-sm ml-2">服饰</span></div>
+        <p class="text-gray-600 text-sm">© <span id="year">2026</span> 萌舒蔓服饰 · 武汉女装双面羊绒大衣生产厂家</p>
+    </div>
+</footer>
+
+<!-- ====== 所有JS内联 ====== -->
+<script>
+// ====== Config ======
+var SUPA_URL = 'https://lwznqwfpomjdpdbrsxdc.supabase.co';
+var SUPA_KEY = 'sb_publishable_4wGwmPd-wx7VcrPf456ovg_S1yx_MXR';
+
+function api(path, opts) {
+    opts = opts || {};
+    var h = {'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY};
+    if (opts.method === 'POST' || opts.method === 'PATCH') { h['Content-Type'] = 'application/json'; h['Prefer'] = 'return=representation'; }
+    return fetch(SUPA_URL + '/rest/v1/' + path, {method: opts.method || 'GET', headers: h, body: opts.body || undefined})
+        .then(function(r) { if (!r.ok) return r.text().then(function(t) { throw new Error(t); }); if (r.status === 204) return null; var ct = r.headers.get('content-type') || ''; return ct.indexOf('json') !== -1 ? r.json() : r.text(); });
+}
+
+// ====== Load data ======
+function loadData() {
+    // 加载产品
+    api('products?is_visible=eq.true&order=sort_order.desc').then(function(data) {
+        var grid = document.getElementById('products-grid');
+        if (!data || !data.length) {
+            grid.innerHTML = '<p class="col-span-full text-center text-gray-600 py-12">暂无产品信息</p>';
+            return;
+        }
+        var icons = {
+            'diamond': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+            'check': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>',
+            'bolt': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>',
+            'sparkle': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>'
+        };
+        grid.innerHTML = data.map(function(p) {
+            return '<div class="card-hover bg-dark border border-white/5 p-8 rounded-sm transition-all duration-300">' +
+                '<div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6">' +
+                '<svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">' + (icons[p.icon_svg] || icons['diamond']) + '</svg></div>' +
+                '<h3 class="text-white text-lg font-serif font-semibold mb-3">' + esc(p.name) + '</h3>' +
+                '<p class="text-gray-500 text-sm leading-relaxed">' + esc(p.description) + '</p></div>';
+        }).join('');
+    }).catch(function(e) {
+        document.getElementById('products-grid').innerHTML = '<p class="col-span-full text-center text-gray-600 py-12">产品加载失败</p>';
+    });
+
+    // 加载图集 - 批量一次性加载全部（压缩后体积小）
+    api('gallery_images?is_visible=eq.true&order=sort_order.desc&limit=50').then(function(data) {
+        var grid = document.getElementById('gallery');
+        if (!data || !data.length) {
+            grid.innerHTML = '<p class="col-span-full text-center text-gray-600 py-12">暂无产品图片，敬请期待</p>';
+            return;
+        }
+        window._galleryUrls = data.map(function(img) { return img.image_data || img.storage_url || ''; });
+        // 先渲染空壳，再分批填图（避免阻塞渲染）
+        var items = data.map(function(img, i) {
+            return '<div class="gallery-item" onclick="openLightbox(' + i + ')" id="gi-' + i + '"><div class="skeleton" style="aspect-ratio:3/4;">&nbsp;</div></div>';
+        }).join('');
+        grid.innerHTML = items;
+        // 分批setTimeout填入图片，不阻塞页面
+        var batchSize = 4;
+        function fillBatch(start) {
+            for (var i = start; i < Math.min(start + batchSize, data.length); i++) {
+                var el = document.getElementById('gi-' + i);
+                if (el && data[i].image_data) {
+                    el.innerHTML = '<img src="' + data[i].image_data + '" alt="' + (data[i].title || '产品图') + '" style="aspect-ratio:3/4;object-fit:cover;width:100%;">';
+                }
+            }
+            if (start + batchSize < data.length) {
+                setTimeout(function() { fillBatch(start + batchSize); }, 50);
+            }
+        }
+        setTimeout(function() { fillBatch(0); }, 100);
+    }).catch(function(e) {
+        document.getElementById('gallery').innerHTML = '<p class="col-span-full text-center text-gray-600 py-12">图集加载失败</p>';
+    });
+
+    // 加载联系方式
+    api('contact_info').then(function(data) {
+        var info = {};
+        if (data && data.length) { data.forEach(function(r) { info[r.field_key] = r.field_value; }); }
+        else { info = {phone:'153 4275 6613',wechat:'15342756613',address:'湖北省武汉市',address_detail:'（盘龙城佳海安格科技）',contact_person:'王女士',backup_phone:'186 2787 5053'}; }
+
+        document.getElementById('contact-dynamic').innerHTML =
+            '<div class="space-y-8">' +
+            '<div class="flex items-start gap-5"><div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-1"><svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><p class="text-gray-500 text-xs tracking-wider mb-1">工厂地址</p><p class="text-white text-lg">' + esc(info.address||'') + '</p><p class="text-gray-600 text-sm">' + esc(info.address_detail||'') + '</p></div></div>' +
+            '<div class="flex items-start gap-5"><div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-1"><svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div><p class="text-gray-500 text-xs tracking-wider mb-1">联系电话</p><p class="text-white text-lg">' + esc(info.phone||'') + '</p><p class="text-gray-600 text-sm">（' + esc(info.contact_person||'') + '）</p></div></div>' +
+            '<div class="flex items-start gap-5"><div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-1"><svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div><div><p class="text-gray-500 text-xs tracking-wider mb-1">微信咨询</p><p class="text-white text-lg">' + esc(info.wechat||'') + '</p><p class="text-gray-600 text-sm">扫码或搜索添加微信</p></div></div>' +
+            '</div>';
+
+        var telBtn = document.getElementById('tel-btn');
+        if (telBtn && info.backup_phone) { telBtn.href = 'tel:' + info.backup_phone; telBtn.textContent = '致电咨询: ' + info.backup_phone; }
+        if (info.contact_person) document.getElementById('contact-person').textContent = info.contact_person;
+        if (info.phone) document.getElementById('contact-phone').textContent = info.phone;
+
+        // 显示二维码图片
+        if (info.qr_code) {
+            document.getElementById('qr-code-img').innerHTML = '<img src="' + info.qr_code + '" style="width:100%;height:100%;object-fit:contain;">';
+        }
+        // 显示工厂实景图
+        if (info.about_image) {
+            document.getElementById('about-image').innerHTML = '<img src="' + info.about_image + '" style="width:100%;height:100%;object-fit:cover;">';
+        }
+    }).catch(function(e) { console.log('联系方式加载失败'); });
+
+    // 加载合作模式
+    api('site_content?section=eq.cooperation&order=field_key').then(function(data){
+        if(!data||!data.length)return;
+        var items={};
+        data.forEach(function(r){items[r.field_key]=r.field_value});
+        var labels=['A','O','D'];
+        var html='';
+        for(var i=1;i<=3;i++){
+            var title=items['item'+i+'_title']||'';
+            var desc=items['item'+i+'_desc']||'';
+            var list=(items['item'+i+'_list']||'').split('|').map(function(s){return '<li>• '+esc(s)+'</li>';}).join('');
+            html+='<div class="card-hover bg-dark-card border border-white/5 p-8 rounded-sm transition-all duration-300"><div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-6"><span class="text-gold font-serif font-bold text-lg">'+labels[i-1]+'</span></div><h3 class="text-white text-xl font-serif font-semibold mb-3">'+esc(title)+'</h3><p class="text-gray-500 leading-relaxed mb-4">'+esc(desc)+'</p><ul class="text-sm text-gray-600 space-y-1">'+list+'</ul></div>';
+        }
+        document.getElementById('cooperation-grid').innerHTML=html;
+    }).catch(function(e){console.log('合作模式加载失败');});
+}
+
+// ====== Lightbox ======
+var _galleryMeta = [];
+var _galleryUrls = [];
+var _currentIdx = 0;
+function openLightbox(idx) {
+    if (!_galleryUrls.length) return;
+    _currentIdx = idx;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+function prevImage() { _currentIdx = (_currentIdx - 1 + _galleryUrls.length) % _galleryUrls.length; updateLightbox(); }
+function nextImage() { _currentIdx = (_currentIdx + 1) % _galleryUrls.length; updateLightbox(); }
+function updateLightbox() {
+    document.getElementById('lightbox-img').src = _galleryUrls[_currentIdx] || '';
+    document.getElementById('lightbox-counter').textContent = (_currentIdx + 1) + ' / ' + _galleryUrls.length;
+}
+document.addEventListener('keydown', function(e) {
+    var lb = document.getElementById('lightbox');
+    if (!lb || !lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImage();
+    if (e.key === 'ArrowRight') nextImage();
+});
+
+// ====== Mobile Menu ======
+document.getElementById('menu-btn').addEventListener('click', function() {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+});
+document.querySelectorAll('#mobile-menu a').forEach(function(a) {
+    a.addEventListener('click', function() { document.getElementById('mobile-menu').classList.add('hidden'); });
+});
+
+// ====== Util ======
+function esc(s) { if (!s) return ''; var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// ====== Init ======
+document.getElementById('year').textContent = new Date().getFullYear();
+loadData();
+</script>
+</body>
+</html>
