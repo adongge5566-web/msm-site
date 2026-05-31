@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 百度统计 - 替换 YOUR_ID 为你的百度统计ID -->
+    <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?YOUR_BAIDU_ID";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s)})();</script>
     <meta name="description" content="萌舒蔓服饰 — 武汉女装双面羊绒大衣生产厂家">
     <title>萌舒蔓服饰 | 武汉女装双面羊绒大衣生产厂家</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -411,17 +413,6 @@ function esc(s) { if (!s) return ''; var d = document.createElement('div'); d.te
 document.getElementById('year').textContent = new Date().getFullYear();
 loadData();
 
-// 页面访问统计
-(function(){
-    var viewed = sessionStorage.getItem('msm_viewed');
-    if (!viewed) {
-        sessionStorage.setItem('msm_viewed', '1');
-        api('site_content?field_key=eq.page_views').then(function(d){
-            var count = parseInt(d[0].field_value) || 0;
-            api('site_content?field_key=eq.page_views', {method:'PATCH', body:JSON.stringify({field_value: String(count+1)})});
-        }).catch(function(){});
-    }
-})();
 </script>
 </body>
 </html>
